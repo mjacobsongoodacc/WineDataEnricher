@@ -1,0 +1,28 @@
+# Environment files (contains secrets)
+.env
+.env.local
+.env.*.local
+
+# API keys and secrets
+*.key
+secrets.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+
+# Excel temp files
+~$*.xlsx
+~$*.xls
+
+# Node modules (if any)
+node_modules/
