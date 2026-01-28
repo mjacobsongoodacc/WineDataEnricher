@@ -1,28 +1,26 @@
-# Environment files (contains secrets)
-.env
-.env.local
-.env.*.local
-
-# API keys and secrets
-*.key
-secrets.txt
-
 # OS files
 .DS_Store
+.DS_Store?
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# Editor files
+# IDE and editor files
+.idea/
+.vscode/
 *.swp
 *.swo
 *~
 
+# Excel and data files (may contain personal data)
+*.xlsx
+*.xls
+*.csv
+
 # Temporary files
 *.tmp
 *.temp
+~$*
 
-# Excel temp files
-~$*.xlsx
-~$*.xls
-
-# Node modules (if any)
-node_modules/
+# Logs
+*.log

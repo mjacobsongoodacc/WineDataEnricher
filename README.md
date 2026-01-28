@@ -1,4 +1,4 @@
-# 🍷 Wine Data Enricher for Google Sheets
+# Wine Data Enricher for Google Sheets
 
 Automatically enrich wine data in Google Sheets with links and details from Wine-Searcher, Vivino, and Wine.com. Features both a **free scraping-only version** and an **AI-powered version** using Claude API.
 
@@ -7,38 +7,38 @@ Automatically enrich wine data in Google Sheets with links and details from Wine
 
 ---
 
-## ✨ Features
+## Features
 
-- 🔍 **Automatic URL Generation** - Creates Wine-Searcher and Vivino links for your wines
-- 🌐 **Web Scraping** - Extracts grape varieties, regions, and countries from wine sites
-- 🤖 **AI-Powered Option** - Uses Claude API with web search for hard-to-find wines
-- ⏱️ **Background Processing** - Runs automatically via triggers (even when your computer is off!)
-- 📊 **Progress Tracking** - Monitor processing status and statistics
-- 🆓 **Free Version Available** - URL generator works without any API costs
+- **Automatic URL Generation** - Creates Wine-Searcher and Vivino links for your wines
+- **Web Scraping** - Extracts grape varieties, regions, and countries from wine sites
+- **AI-Powered Option** - Uses Claude API with web search for hard-to-find wines
+- **Background Processing** - Runs automatically via triggers (even when your computer is off!)
+- **Progress Tracking** - Monitor processing status and statistics
+- **Free Version Available** - URL generator works without any API costs
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 wine-data-enricher/
 ├── scripts/
-│   ├── WineURLGenerator.gs      # 🆓 FREE - Scraping + URL generation (no API)
-│   ├── WineEnricher_FIXED.gs    # 🤖 FULL - Includes Claude AI fallback
-│   └── WineEnricher_MOCK.gs     # 🧪 TEST - Mock data for testing
+│   ├── WineURLGenerator.gs      # FREE - Scraping + URL generation (no API)
+│   ├── WineEnricher_FIXED.gs    # FULL - Includes Claude AI fallback
+│   └── WineEnricher_MOCK.gs     # TEST - Mock data for testing
 │
 └── README.md
 ```
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Option 1: Free Version (WineURLGenerator.gs)
 *No API key required - completely free!*
 
 1. Open your Google Sheet with wine data
-2. Go to **Extensions → Apps Script**
+2. Go to **Extensions > Apps Script**
 3. Delete any existing code
 4. Copy & paste the contents of `scripts/WineURLGenerator.gs`
 5. Save (Ctrl+S)
@@ -50,21 +50,21 @@ wine-data-enricher/
 
 1. Get an API key from [Anthropic Console](https://console.anthropic.com/)
 2. Open your Google Sheet
-3. Go to **Extensions → Apps Script**
+3. Go to **Extensions > Apps Script**
 4. Copy & paste the contents of `scripts/WineEnricher_FIXED.gs`
 5. Replace `YOUR_ANTHROPIC_API_KEY_HERE` with your actual key
 6. Save and run `startAutoProcessing`
 
 ---
 
-## 📊 Required Sheet Structure
+## Required Sheet Structure
 
 Your Google Sheet needs these columns (headers in Row 1):
 
 | Column | Required | Description |
 |--------|----------|-------------|
-| `Brand` | ✅ Yes | Wine producer/brand name |
-| `Varietal` | ✅ Yes | Wine type (Chardonnay, Merlot, etc.) |
+| `Brand` | Yes | Wine producer/brand name |
+| `Varietal` | Yes | Wine type (Chardonnay, Merlot, etc.) |
 | `TastingYear` | Optional | Vintage year |
 | `Country` | Optional | Country of origin |
 | `VarietalDescription` | Optional | Grape varieties (script can fill this) |
@@ -76,60 +76,60 @@ Your Google Sheet needs these columns (headers in Row 1):
 
 ---
 
-## 🎯 How It Works
+## How It Works
 
 ### Free Version (WineURLGenerator)
 ```
 For each row:
-┌─────────────────────────────────────────┐
-│  1. Scrape Wine.com for grape/region    │
-│  2. Generate Wine-Searcher URL          │
-│  3. Try scraping Vivino                 │
-│     → If blocked, generate URL instead  │
-│  4. Write data to sheet                 │
-│  5. Move to next row                    │
-└─────────────────────────────────────────┘
++------------------------------------------+
+|  1. Scrape Wine.com for grape/region     |
+|  2. Generate Wine-Searcher URL           |
+|  3. Try scraping Vivino                  |
+|     > If blocked, generate URL instead   |
+|  4. Write data to sheet                  |
+|  5. Move to next row                     |
++------------------------------------------+
 ```
 
 ### AI-Enhanced Version (WineEnricher_FIXED)
 ```
 For each row:
-┌─────────────────────────────────────────┐
-│  1. Try scraping existing links         │
-│  2. Search Wine.com, Vivino             │
-│  3. Generate Wine-Searcher URL          │
-│  4. If data still missing:              │
-│     → Call Claude AI with web search    │
-│  5. Write all found data to sheet       │
-└─────────────────────────────────────────┘
++------------------------------------------+
+|  1. Try scraping existing links          |
+|  2. Search Wine.com, Vivino              |
+|  3. Generate Wine-Searcher URL           |
+|  4. If data still missing:               |
+|     > Call Claude AI with web search     |
+|  5. Write all found data to sheet        |
++------------------------------------------+
 ```
 
 ---
 
-## 📋 Available Functions
+## Available Functions
 
 ### WineURLGenerator.gs (Free)
 
 | Function | Description |
 |----------|-------------|
-| `startProcessing()` | 🚀 Start automatic processing |
-| `stopProcessing()` | 🛑 Stop processing |
-| `showProgress()` | 📊 View progress and stats |
-| `resetToStart()` | 🔄 Reset to row 2 |
-| `processSingleRow()` | 🔬 Process one row (testing) |
+| `startProcessing()` | Start automatic processing |
+| `stopProcessing()` | Stop processing |
+| `showProgress()` | View progress and stats |
+| `resetToStart()` | Reset to row 2 |
+| `processSingleRow()` | Process one row (testing) |
 
 ### WineEnricher_FIXED.gs (AI-Enhanced)
 
 | Function | Description |
 |----------|-------------|
-| `startAutoProcessing()` | 🚀 Start with Claude AI fallback |
-| `stopAutoProcessing()` | 🛑 Stop processing |
-| `showProgress()` | 📊 View progress |
+| `startAutoProcessing()` | Start with Claude AI fallback |
+| `stopAutoProcessing()` | Stop processing |
+| `showProgress()` | View progress |
 | `processNextRow()` | Process single row |
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 ### WineURLGenerator.gs
 ```javascript
@@ -155,19 +155,19 @@ const CONFIG = {
 
 ---
 
-## 🔄 Background Processing
+## Background Processing
 
 Both scripts use **Google Apps Script triggers** to run automatically:
 
-- ✅ Runs every 5 minutes
-- ✅ Continues when you close your browser
-- ✅ Continues when you turn off your computer
-- ✅ Saves progress after each row
-- ✅ Automatically stops when complete
+- Runs every 5 minutes
+- Continues when you close your browser
+- Continues when you turn off your computer
+- Saves progress after each row
+- Automatically stops when complete
 
 ---
 
-## ⚠️ Known Limitations
+## Known Limitations
 
 ### Website Blocking
 - **Wine-Searcher** aggressively blocks scrapers (HTTP 403)
@@ -184,20 +184,20 @@ Both scripts use **Google Apps Script triggers** to run automatically:
 
 ---
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
 | "CONFIG already declared" error | You have multiple scripts - keep only one |
 | Menu doesn't appear | Refresh the Google Sheet |
 | Columns not found | Check column names match exactly |
-| Script runs but no data | Check Execution Log (View → Executions) |
+| Script runs but no data | Check Execution Log (View > Executions) |
 | HTTP 403 errors | Normal - script uses fallback URLs |
 | Rate limit errors (AI version) | Wait 1 minute, or increase delays |
 
 ---
 
-## 📈 Example Output
+## Example Output
 
 **Before:**
 | Brand | Varietal | TastingYear | WineSearcherLink | Vivino Links |
@@ -211,7 +211,7 @@ Both scripts use **Google Apps Script triggers** to run automatically:
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions welcome! Feel free to:
 - Report bugs
@@ -220,13 +220,13 @@ Contributions welcome! Feel free to:
 
 ---
 
-## 📝 License
+## License
 
 MIT License - feel free to use, modify, and distribute.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - [Wine-Searcher](https://www.wine-searcher.com/) - Wine price comparison
 - [Vivino](https://www.vivino.com/) - Wine ratings and reviews
@@ -235,4 +235,4 @@ MIT License - feel free to use, modify, and distribute.
 
 ---
 
-**Made with 🍷 for wine enthusiasts and data nerds**
+**Made for wine enthusiasts and data nerds**
